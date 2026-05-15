@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================ -->
+    <!-- INITIAL SETUP WIZARD -->
+    <!-- ============================================ -->
+
+    <record id="view_initial_setup_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_co.initial.setup.wizard.form</field>
+        <field name="model">l10n_co.initial.setup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Asistente de Configuración Inicial" class="o_form_wizard">
+                <header>
+                    <button name="action_previous_step" string="⬅️ Anterior" type="object"
+                            class="btn-secondary" attrs="{'invisible': [('step', 'in', ['company', 'complete'])]}"/>
+                    <button name="action_next_step" string="Siguiente ➡️" type="object"
+                            class="btn-primary" attrs="{'invisible': [('step', '=', 'complete')]}"/>
+                    <field name="step" widget="statusbar"
+                           statusbar_visible="company,dian,accounting,users,complete"/>
+                </header>
+
+                <sheet>
+                    <!-- PASO 1: INFORMACIÓN DE LA EMPRESA -->
+                    <div attrs="{'invisible': [('step', '!=', 'company')]}">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h3><i class="fa fa-building"/> 🏢 Información de su Empresa</h3>
+                            <p>Complete los datos básicos de su empresa para comenzar</p>
+                        </div>
+
+                        <group>
+                            <group string="Datos Generales">
+                                <field name="company_name" placeholder="Ej: Mi Empresa S.A.S" required="1"/>
+                                <field name="company_vat" placeholder="900123456-7" required="1"/>
+                                <field name="company_email" placeholder="contacto@miempresa.com" widget="email"/>
+                                <field name="company_phone" placeholder="+57 300 123 4567" widget="phone"/>
+                            </group>
+                            <group string="Ubicación">
+                                <field name="company_city" placeholder="Bogotá D.C."/>
+                                <field name="company_street" placeholder="Calle 100 #20-30 Oficina 501"/>
+                            </group>
+                        </group>
+
+                        <field name="company_id" invisible="1"/>
+                    </div>
+
+                    <!-- PASO 2: CONFIGURACIÓN DIAN -->
+                    <div attrs="{'invisible': [('step', '!=', 'dian')]}">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h3><i class="fa fa-file-text"/> 📄 Facturación Electrónica DIAN</h3>
+                            <p>Configure su facturación electrónica con la DIAN</p>
+                        </div>
+
+                        <group>
+                            <field name="use_electronic_invoice" widget="boolean_toggle"/>
+                        </group>
+
+                        <group attrs="{'invisible': [('use_electronic_invoice', '=', False)]}">
+                            <group string="Configuración DIAN">
+                                <field name="dian_test_mode" widget="boolean_toggle"/>
+                                <field name="dian_software_id" placeholder="Software ID asignado por DIAN"
+                                       attrs="{'required': [('use_electronic_invoice', '=', True)]}"/>
+                                <field name="dian_software_pin" placeholder="PIN del software"
+                                       attrs="{'required': [('use_electronic_invoice', '=', True)]}"/>
+                            </group>
+                            <group string="Certificado Digital">
+                                <field name="dian_certificate" filename="certificate.pfx"/>
+                                <field name="dian_certificate_password" password="True"/>
+                            </group>
+                        </group>
+
+                        <div attrs="{'invisible': [('use_electronic_invoice', '=', True)]}" class="alert alert-warning">
+                            <p><i class="fa fa-exclamation-triangle"/>
+                            <strong>Nota:</strong> Puede activar la facturación electrónica más tarde desde la configuración de la empresa.</p>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: CONFIGURACIÓN CONTABLE -->
+                    <div attrs="{'invisible': [('step', '!=', 'accounting')]}">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h3><i class="fa fa-calculator"/> 📊 Configuración Contable</h3>
+                            <p>Defina las opciones contables de su empresa</p>
+                        </div>
+
+                        <group>
+                            <group string="Año Fiscal">
+                                <field name="fiscal_year_start" required="1"/>
+                            </group>
+                            <group string="Opciones Avanzadas">
+                                <field name="use_cost_centers" widget="boolean_toggle"/>
+                                <field name="use_analytic_accounting" widget="boolean_toggle"/>
+                                <field name="create_sample_data" widget="boolean_toggle"/>
+                            </group>
+                        </group>
+
+                        <div class="alert alert-success" attrs="{'invisible': [('create_sample_data', '=', False)]}">
+                            <p><i class="fa fa-lightbulb-o"/>
+                            <strong>💡 Datos de Ejemplo:</strong> Se crearán clientes, productos y cuentas de ejemplo para que pueda familiarizarse con el sistema.</p>
+                        </div>
+                    </div>
+
+                    <!-- PASO 4: USUARIOS -->
+                    <div attrs="{'invisible': [('step', '!=', 'users')]}">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h3><i class="fa fa-users"/> 👥 Usuarios y Permisos</h3>
+                            <p>Configure los usuarios que tendrán acceso al sistema</p>
+                        </div>
+
+                        <group>
+                            <field name="create_accountant_user" widget="boolean_toggle"/>
+                        </group>
+
+                        <group attrs="{'invisible': [('create_accountant_user', '=', False)]}">
+                            <group string="Datos del Contador">
+                                <field name="accountant_name" placeholder="Juan Pérez"
+                                       attrs="{'required': [('create_accountant_user', '=', True)]}"/>
+                                <field name="accountant_email" placeholder="contador@miempresa.com" widget="email"
+                                       attrs="{'required': [('create_accountant_user', '=', True)]}"/>
+                            </group>
+                        </group>
+
+                        <div class="alert alert-info">
+                            <p><i class="fa fa-info-circle"/>
+                            <strong>ℹ️ Información:</strong> Puede agregar más usuarios más tarde desde el menú de Configuración → Usuarios.</p>
+                        </div>
+                    </div>
+
+                    <!-- PASO 5: COMPLETADO -->
+                    <div attrs="{'invisible': [('step', '!=', 'complete')]}">
+                        <div class="alert alert-success text-center" role="alert" style="padding: 40px;">
+                            <h1><i class="fa fa-check-circle" style="color: #28a745; font-size: 80px;"/></h1>
+                            <h2>🎉 ¡Configuración Completada!</h2>
+                            <p style="font-size: 18px; margin-top: 20px;">
+                                Su sistema está listo para usar. Puede comenzar a crear facturas,
+                                registrar pagos y generar reportes contables.
+                            </p>
+                            <br/>
+                            <button string="✨ Ir al Dashboard" type="object" name="action_open_dashboard"
+                                    class="btn-lg btn-primary" style="font-size: 18px; padding: 15px 30px;"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Initial Setup Wizard Action -->
+    <record id="action_initial_setup_wizard" model="ir.actions.act_window">
+        <field name="name">🚀 Configuración Inicial</field>
+        <field name="res_model">l10n_co.initial.setup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ============================================ -->
+    <!-- DIAN CONFIG WIZARD -->
+    <!-- ============================================ -->
+
+    <record id="view_dian_config_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_co.dian.config.wizard.form</field>
+        <field name="model">l10n_co.dian.config.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Asistente de Configuración DIAN" class="o_form_wizard">
+                <header>
+                    <button name="action_previous_step" string="⬅️ Anterior" type="object"
+                            class="btn-secondary" attrs="{'invisible': [('step', 'in', ['intro', 'complete'])]}"/>
+                    <button name="action_next_step" string="Siguiente ➡️" type="object"
+                            class="btn-primary" attrs="{'invisible': [('step', '=', 'complete')]}"/>
+                    <field name="step" widget="statusbar"
+                           statusbar_visible="intro,certificate,credentials,test,complete"/>
+                </header>
+
+                <sheet>
+                    <!-- INTRO -->
+                    <div attrs="{'invisible': [('step', '!=', 'intro')]}">
+                        <div class="text-center" style="padding: 30px;">
+                            <h1><i class="fa fa-file-invoice" style="font-size: 80px; color: #007bff;"/></h1>
+                            <h2>📄 Configuración de Facturación Electrónica DIAN</h2>
+                            <p style="font-size: 16px; margin-top: 20px;">
+                                Este asistente le guiará paso a paso en la configuración de la facturación
+                                electrónica con la DIAN. Necesitará:
+                            </p>
+                            <ul style="text-align: left; display: inline-block; margin-top: 20px;">
+                                <li>✅ Certificado digital (.pfx) emitido por un proveedor autorizado</li>
+                                <li>✅ Software ID y PIN asignados por la DIAN</li>
+                                <li>✅ Conexión a internet activa</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- CERTIFICADO -->
+                    <div attrs="{'invisible': [('step', '!=', 'certificate')]}">
+                        <div class="alert alert-info text-center">
+                            <h3><i class="fa fa-certificate"/> 🔐 Certificado Digital</h3>
+                            <p>Cargue su certificado digital para firmar las facturas electrónicas</p>
+                        </div>
+
+                        <group>
+                            <group string="Archivo del Certificado">
+                                <field name="certificate_file" filename="certificate.pfx" required="1"/>
+                                <field name="certificate_password" password="True" required="1"/>
+                            </group>
+                        </group>
+
+                        <div class="alert alert-warning">
+                            <p><i class="fa fa-info-circle"/>
+                            <strong>ℹ️ Importante:</strong> El certificado debe estar en formato .pfx (PKCS#12) y debe estar
+                            vigente. La contraseña es la que estableció al generar el certificado.</p>
+                        </div>
+                    </div>
+
+                    <!-- CREDENCIALES -->
+                    <div attrs="{'invisible': [('step', '!=', 'credentials')]}">
+                        <div class="alert alert-info text-center">
+                            <h3><i class="fa fa-key"/> 🔑 Credenciales DIAN</h3>
+                            <p>Ingrese las credenciales asignadas por la DIAN</p>
+                        </div>
+
+                        <group>
+                            <group string="Software">
+                                <field name="software_id" placeholder="Software ID" required="1"/>
+                                <field name="software_pin" placeholder="PIN" password="True" required="1"/>
+                                <field name="test_mode" widget="boolean_toggle"/>
+                                <field name="test_set_id" placeholder="Test Set ID (opcional)"
+                                       attrs="{'invisible': [('test_mode', '=', False)]}"/>
+                            </group>
+                        </group>
+
+                        <div class="alert alert-info">
+                            <p><i class="fa fa-lightbulb-o"/>
+                            <strong>💡 Consejo:</strong> Si es la primera vez que configura, use el <strong>Modo de Pruebas</strong>
+                            para validar que todo funcione correctamente antes de emitir facturas reales.</p>
+                        </div>
+                    </div>
+
+                    <!-- PRUEBA -->
+                    <div attrs="{'invisible': [('step', '!=', 'test')]}">
+                        <div class="alert alert-warning text-center">
+                            <h3><i class="fa fa-flask"/> 🧪 Prueba de Conexión</h3>
+                            <p>Verificando la conexión con la DIAN...</p>
+                        </div>
+
+                        <group>
+                            <field name="test_result" readonly="1" nolabel="1" widget="html"/>
+                            <field name="test_success" invisible="1"/>
+                        </group>
+                    </div>
+
+                    <!-- COMPLETADO -->
+                    <div attrs="{'invisible': [('step', '!=', 'complete')]}">
+                        <div class="alert alert-success text-center" style="padding: 40px;">
+                            <h1><i class="fa fa-check-circle" style="color: #28a745; font-size: 80px;"/></h1>
+                            <h2>✅ ¡Configuración DIAN Exitosa!</h2>
+                            <p style="font-size: 18px; margin-top: 20px;">
+                                Su sistema está configurado para emitir facturas electrónicas.
+                                Puede comenzar a facturar de inmediato.
+                            </p>
+                        </div>
+                    </div>
+
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- DIAN Config Wizard Action -->
+    <record id="action_dian_config_wizard" model="ir.actions.act_window">
+        <field name="name">⚙️ Configurar DIAN</field>
+        <field name="res_model">l10n_co.dian.config.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ============================================ -->
+    <!-- BULK IMPORT WIZARD -->
+    <!-- ============================================ -->
+
+    <record id="view_bulk_import_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_co.bulk.import.wizard.form</field>
+        <field name="model">l10n_co.bulk.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Importación Masiva" class="o_form_dialog_sheet">
+                <group>
+                    <group string="📦 Tipo de Datos a Importar">
+                        <field name="import_type" widget="radio" required="1"/>
+                        <field name="file_type" widget="radio" required="1"/>
+                    </group>
+
+                    <group string="📁 Archivo">
+                        <field name="import_file" filename="file_name" required="1"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+
+                <group string="⚙️ Opciones">
+                    <field name="update_existing" widget="boolean_toggle"/>
+                    <field name="create_missing" widget="boolean_toggle"/>
+                </group>
+
+                <group attrs="{'invisible': [('import_result', '=', False)]}">
+                    <field name="import_result" nolabel="1" widget="html"/>
+                    <group>
+                        <field name="records_created" readonly="1"/>
+                        <field name="records_updated" readonly="1"/>
+                        <field name="records_error" readonly="1"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_download_template" string="📥 Descargar Plantilla" type="object"
+                            class="btn-secondary" icon="fa-download"/>
+                    <button name="action_import" string="⬆️ Importar" type="object"
+                            class="btn-primary" icon="fa-upload"/>
+                    <button string="Cancelar" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bulk Import Wizard Action -->
+    <record id="action_bulk_import_wizard" model="ir.actions.act_window">
+        <field name="name">📂 Importación Masiva</field>
+        <field name="res_model">l10n_co.bulk.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ============================================ -->
+    <!-- QUICK ANALYSIS WIZARD -->
+    <!-- ============================================ -->
+
+    <record id="view_quick_analysis_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_co.quick.analysis.wizard.form</field>
+        <field name="model">l10n_co.quick.analysis.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Análisis Rápido" class="o_form_dialog_sheet">
+                <group>
+                    <group string="🔍 Tipo de Análisis">
+                        <field name="analysis_type" widget="radio" options="{'horizontal': false}"/>
+                    </group>
+
+                    <group string="📅 Período">
+                        <field name="period_type"/>
+                        <field name="date_from" attrs="{'invisible': [('period_type', '!=', 'custom')], 'required': [('period_type', '=', 'custom')]}"/>
+                        <field name="date_to" attrs="{'invisible': [('period_type', '!=', 'custom')], 'required': [('period_type', '=', 'custom')]}"/>
+                    </group>
+                </group>
+
+                <group attrs="{'invisible': [('result_html', '=', False)]}">
+                    <field name="result_html" nolabel="1" widget="html" class="o_result_display"/>
+                </group>
+
+                <footer>
+                    <button name="action_analyze" string="🔍 Analizar" type="object"
+                            class="btn-primary" icon="fa-search"/>
+                    <button string="Cerrar" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quick Analysis Action -->
+    <record id="action_quick_analysis_wizard" model="ir.actions.act_window">
+        <field name="name">⚡ Análisis Rápido</field>
+        <field name="res_model">l10n_co.quick.analysis.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

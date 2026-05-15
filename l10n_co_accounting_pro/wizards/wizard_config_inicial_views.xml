@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wizard_config_inicial_form" model="ir.ui.view">
+        <field name="name">l10n_co.wizard.config.inicial.form</field>
+        <field name="model">l10n_co.wizard.config.inicial</field>
+        <field name="arch" type="xml">
+            <form string="Asistente de Configuración Inicial">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Configuración Inicial - Contabilidad Colombiana</h1>
+                    </div>
+
+                    <group name="state_company" attrs="{'invisible': [('state', '!=', 'company')]}">
+                        <group colspan="2">
+                            <separator string="Información de la Empresa" colspan="2"/>
+                        </group>
+                        <group>
+                            <field name="company_name" required="1"/>
+                            <field name="company_vat" required="1"/>
+                            <field name="company_street"/>
+                            <field name="company_city"/>
+                        </group>
+                        <group>
+                            <field name="company_state_id"/>
+                            <field name="company_phone"/>
+                            <field name="company_email"/>
+                            <field name="ciiu_code"/>
+                        </group>
+                        <group colspan="2">
+                            <separator string="Configuración Tributaria" colspan="2"/>
+                        </group>
+                        <group>
+                            <field name="tax_regime" required="1"/>
+                            <field name="retention_agent"/>
+                        </group>
+                        <group>
+                            <field name="self_retention_agent"/>
+                        </group>
+                    </group>
+
+                    <group name="state_dian" attrs="{'invisible': [('state', '!=', 'dian')]}">
+                        <group colspan="2">
+                            <separator string="Facturación Electrónica DIAN" colspan="2"/>
+                            <field name="use_electronic_invoice"/>
+                        </group>
+                        <group attrs="{'invisible': [('use_electronic_invoice', '=', False)]}">
+                            <field name="dian_authorization"/>
+                            <field name="dian_auth_start_date"/>
+                            <field name="dian_auth_end_date"/>
+                        </group>
+                        <group attrs="{'invisible': [('use_electronic_invoice', '=', False)]}">
+                            <field name="invoice_prefix"/>
+                            <field name="dian_range_from"/>
+                            <field name="dian_range_to"/>
+                        </group>
+                        <group colspan="2" attrs="{'invisible': [('use_electronic_invoice', '=', False)]}">
+                            <separator string="Configuración Técnica" colspan="2"/>
+                        </group>
+                        <group attrs="{'invisible': [('use_electronic_invoice', '=', False)]}">
+                            <field name="dian_environment"/>
+                            <field name="software_id"/>
+                        </group>
+                        <group attrs="{'invisible': [('use_electronic_invoice', '=', False)]}">
+                            <field name="software_security_code"/>
+                            <field name="test_set_id"/>
+                        </group>
+                    </group>
+
+                    <group name="state_puc" attrs="{'invisible': [('state', '!=', 'puc')]}">
+                        <group colspan="2">
+                            <separator string="Plan Único de Cuentas" colspan="2"/>
+                        </group>
+                        <group>
+                            <field name="puc_version" required="1"/>
+                        </group>
+                        <group>
+                            <field name="load_puc_data"/>
+                        </group>
+                    </group>
+
+                    <group name="state_taxes" attrs="{'invisible': [('state', '!=', 'taxes')]}">
+                        <group colspan="2">
+                            <separator string="Impuestos y Retenciones" colspan="2"/>
+                        </group>
+                        <group>
+                            <field name="create_default_taxes"/>
+                            <field name="create_retentions"/>
+                        </group>
+                        <group>
+                            <field name="uvt_value"/>
+                        </group>
+                    </group>
+
+                    <group name="state_done" attrs="{'invisible': [('state', '!=', 'done')]}">
+                        <div class="alert alert-success" role="alert">
+                            <h3>¡Configuración Completada!</h3>
+                            <p>El módulo de contabilidad colombiana ha sido configurado exitosamente.</p>
+                            <p>Ahora puede comenzar a utilizar todas las funcionalidades.</p>
+                        </div>
+                    </group>
+
+                    <field name="state" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+
+                </sheet>
+                <footer>
+                    <button string="Anterior" name="action_previous" type="object"
+                            attrs="{'invisible': ['|', ('state', 'in', ['company', 'done']), ('state', '=', 'done')]}"/>
+                    <button string="Siguiente" name="action_next" type="object" class="btn-primary"
+                            attrs="{'invisible': [('state', '=', 'done')]}"/>
+                    <button string="Cerrar" special="cancel" attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                    <button string="Omitir" name="action_skip" type="object" attrs="{'invisible': [('state', '=', 'done')]}"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wizard_config_inicial" model="ir.actions.act_window">
+        <field name="name">Asistente de Configuración Inicial</field>
+        <field name="res_model">l10n_co.wizard.config.inicial</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Categoría de seguridad -->
+        <record id="module_category_l10n_co_accounting" model="ir.module.category">
+            <field name="name">Contabilidad Colombiana</field>
+            <field name="description">Gestión de la contabilidad colombiana con PUC y facturación electrónica DIAN</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Grupo: Usuario -->
+        <record id="group_l10n_co_accounting_user" model="res.groups">
+            <field name="name">Usuario</field>
+            <field name="category_id" ref="module_category_l10n_co_accounting"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Grupo: Contador -->
+        <record id="group_l10n_co_accounting_accountant" model="res.groups">
+            <field name="name">Contador</field>
+            <field name="category_id" ref="module_category_l10n_co_accounting"/>
+            <field name="implied_ids" eval="[(4, ref('group_l10n_co_accounting_user'))]"/>
+        </record>
+
+        <!-- Grupo: Administrador -->
+        <record id="group_l10n_co_accounting_manager" model="res.groups">
+            <field name="name">Administrador</field>
+            <field name="category_id" ref="module_category_l10n_co_accounting"/>
+            <field name="implied_ids" eval="[(4, ref('group_l10n_co_accounting_accountant'))]"/>
+        </record>
+
+        <!-- Reglas de registro -->
+
+        <!-- PUC - Clases -->
+        <record id="l10n_co_puc_class_comp_rule" model="ir.rule">
+            <field name="name">PUC Class multi-company</field>
+            <field name="model_id" ref="model_l10n_co_puc_class"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- PUC - Grupos -->
+        <record id="l10n_co_puc_group_comp_rule" model="ir.rule">
+            <field name="name">PUC Group multi-company</field>
+            <field name="model_id" ref="model_l10n_co_puc_group"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- PUC - Cuentas -->
+        <record id="l10n_co_puc_account_comp_rule" model="ir.rule">
+            <field name="name">PUC Account multi-company</field>
+            <field name="model_id" ref="model_l10n_co_puc_account"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- PUC - Subcuentas -->
+        <record id="l10n_co_puc_subaccount_comp_rule" model="ir.rule">
+            <field name="name">PUC Subaccount multi-company</field>
+            <field name="model_id" ref="model_l10n_co_puc_subaccount"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- PUC - Auxiliares -->
+        <record id="l10n_co_puc_auxiliary_comp_rule" model="ir.rule">
+            <field name="name">PUC Auxiliary multi-company</field>
+            <field name="model_id" ref="model_l10n_co_puc_auxiliary"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- Facturación Electrónica -->
+        <record id="l10n_co_electronic_invoice_comp_rule" model="ir.rule">
+            <field name="name">Electronic Invoice multi-company</field>
+            <field name="model_id" ref="model_l10n_co_electronic_invoice"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- Configuración DIAN -->
+        <record id="l10n_co_dian_config_comp_rule" model="ir.rule">
+            <field name="name">DIAN Config multi-company</field>
+            <field name="model_id" ref="model_l10n_co_dian_config"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- Tipos de Retención -->
+        <record id="l10n_co_retention_type_comp_rule" model="ir.rule">
+            <field name="name">Retention Type multi-company</field>
+            <field name="model_id" ref="model_l10n_co_retention_type"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+        </record>
+
+        <!-- Tipos de Comprobantes -->
+        <record id="l10n_co_voucher_type_comp_rule" model="ir.rule">
+            <field name="name">Voucher Type multi-company</field>
+            <field name="model_id" ref="model_l10n_co_voucher_type"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+        </record>
+
+    </data>
+</odoo>

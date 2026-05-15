@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vistas de Clases PUC -->
+    <record id="view_puc_class_tree" model="ir.ui.view">
+        <field name="name">l10n_co.puc.class.tree</field>
+        <field name="model">l10n_co.puc.class</field>
+        <field name="arch" type="xml">
+            <tree string="Clases PUC">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_puc_class_form" model="ir.ui.view">
+        <field name="name">l10n_co.puc.class.form</field>
+        <field name="model">l10n_co.puc.class</field>
+        <field name="arch" type="xml">
+            <form string="Clase PUC">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="description"/>
+                        </page>
+                        <page string="Grupos">
+                            <field name="group_ids">
+                                <tree>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_puc_class" model="ir.actions.act_window">
+        <field name="name">Clases PUC</field>
+        <field name="res_model">l10n_co.puc.class</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crear una nueva clase del PUC
+            </p>
+            <p>
+                Las clases son el primer nivel del Plan Único de Cuentas colombiano.
+            </p>
+        </field>
+    </record>
+
+    <!-- Vistas de Subcuentas PUC -->
+    <record id="view_puc_subaccount_tree" model="ir.ui.view">
+        <field name="name">l10n_co.puc.subaccount.tree</field>
+        <field name="model">l10n_co.puc.subaccount</field>
+        <field name="arch" type="xml">
+            <tree string="Subcuentas PUC">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="account_type"/>
+                <field name="nature"/>
+                <field name="allow_moves"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_puc_subaccount_form" model="ir.ui.view">
+        <field name="name">l10n_co.puc.subaccount.form</field>
+        <field name="model">l10n_co.puc.subaccount</field>
+        <field name="arch" type="xml">
+            <form string="Subcuenta PUC">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="account_id"/>
+                        </group>
+                        <group>
+                            <field name="account_type"/>
+                            <field name="nature"/>
+                            <field name="allow_moves"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="description"/>
+                        </page>
+                        <page string="Integración Odoo">
+                            <group>
+                                <field name="odoo_account_id"/>
+                            </group>
+                        </page>
+                        <page string="Auxiliares">
+                            <field name="auxiliary_ids">
+                                <tree>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_puc_subaccount_search" model="ir.ui.view">
+        <field name="name">l10n_co.puc.subaccount.search</field>
+        <field name="model">l10n_co.puc.subaccount</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Subcuentas">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="account_id"/>
+                <filter string="Permite Movimientos" name="allow_moves" domain="[('allow_moves','=',True)]"/>
+                <filter string="Activos" name="active" domain="[('active','=',True)]"/>
+                <filter string="Inactivos" name="inactive" domain="[('active','=',False)]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Tipo de Cuenta" name="account_type" context="{'group_by':'account_type'}"/>
+                    <filter string="Naturaleza" name="nature" context="{'group_by':'nature'}"/>
+                    <filter string="Cuenta" name="account" context="{'group_by':'account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_puc_subaccount" model="ir.actions.act_window">
+        <field name="name">Subcuentas PUC</field>
+        <field name="res_model">l10n_co.puc.subaccount</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_puc_subaccount_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crear una nueva subcuenta del PUC
+            </p>
+            <p>
+                Las subcuentas permiten un mayor detalle en la contabilidad.
+            </p>
+        </field>
+    </record>
+
+    <!-- Acciones para otros modelos PUC (simplificado) -->
+    <record id="action_puc_group" model="ir.actions.act_window">
+        <field name="name">Grupos PUC</field>
+        <field name="res_model">l10n_co.puc.group</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_puc_account" model="ir.actions.act_window">
+        <field name="name">Cuentas PUC</field>
+        <field name="res_model">l10n_co.puc.account</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_puc_auxiliary" model="ir.actions.act_window">
+        <field name="name">Auxiliares PUC</field>
+        <field name="res_model">l10n_co.puc.auxiliary</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

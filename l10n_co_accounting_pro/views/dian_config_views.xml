@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista de Configuración DIAN -->
+    <record id="view_dian_config_form" model="ir.ui.view">
+        <field name="name">l10n_co.dian.config.form</field>
+        <field name="model">l10n_co.dian.config</field>
+        <field name="arch" type="xml">
+            <form string="Configuración DIAN">
+                <header>
+                    <button name="action_test_connection" string="Probar Conexión" type="object" class="btn-primary"/>
+                    <button name="action_enable_software" string="Iniciar Habilitación" type="object" class="btn-warning"/>
+                    <field name="is_enabled" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nombre de configuración..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="environment"/>
+                            <field name="enablement_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="total_sent" readonly="1"/>
+                            <field name="total_accepted" readonly="1"/>
+                            <field name="total_rejected" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Configuración Técnica">
+                            <group>
+                                <group>
+                                    <field name="software_id"/>
+                                    <field name="software_security_code" password="True"/>
+                                    <field name="test_set_id"/>
+                                </group>
+                                <group>
+                                    <field name="test_url"/>
+                                    <field name="production_url"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Certificado Digital">
+                            <group>
+                                <field name="certificate_filename" invisible="1"/>
+                                <field name="certificate_file" filename="certificate_filename"/>
+                                <field name="certificate_password" password="True"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dian_config_tree" model="ir.ui.view">
+        <field name="name">l10n_co.dian.config.tree</field>
+        <field name="model">l10n_co.dian.config</field>
+        <field name="arch" type="xml">
+            <tree string="Configuraciones DIAN">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="environment"/>
+                <field name="is_enabled"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_dian_config" model="ir.actions.act_window">
+        <field name="name">Configuración DIAN</field>
+        <field name="res_model">l10n_co.dian.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Acciones para otros modelos -->
+    <record id="action_electronic_invoice" model="ir.actions.act_window">
+        <field name="name">Facturas Electrónicas</field>
+        <field name="res_model">l10n_co.electronic.invoice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_electronic_invoice_event" model="ir.actions.act_window">
+        <field name="name">Eventos de Facturación</field>
+        <field name="res_model">l10n_co.electronic.invoice.event</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_voucher_type" model="ir.actions.act_window">
+        <field name="name">Tipos de Comprobantes</field>
+        <field name="res_model">l10n_co.voucher.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_retention_type" model="ir.actions.act_window">
+        <field name="name">Tipos de Retención</field>
+        <field name="res_model">l10n_co.retention.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_retention_concept" model="ir.actions.act_window">
+        <field name="name">Conceptos de Retención</field>
+        <field name="res_model">l10n_co.retention.concept</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_fiscal_responsibility" model="ir.actions.act_window">
+        <field name="name">Responsabilidades Fiscales</field>
+        <field name="res_model">l10n_co.fiscal.responsibility</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_uvt_config" model="ir.actions.act_window">
+        <field name="name">Configuración UVT</field>
+        <field name="res_model">l10n_co.uvt.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_wizard_dian_test" model="ir.actions.act_window">
+        <field name="name">Pruebas de Habilitación DIAN</field>
+        <field name="res_model">l10n_co.wizard.dian.test</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_wizard_info_exogena" model="ir.actions.act_window">
+        <field name="name">Generar Información Exógena</field>
+        <field name="res_model">l10n_co.wizard.info.exogena</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_wizard_reporte_financiero" model="ir.actions.act_window">
+        <field name="name">Reportes Financieros</field>
+        <field name="res_model">l10n_co.wizard.reporte.financiero</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

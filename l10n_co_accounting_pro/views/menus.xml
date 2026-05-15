@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú principal -->
+    <menuitem id="menu_l10n_co_accounting_root"
+              name="Contabilidad Colombiana"
+              web_icon="l10n_co_accounting_pro,static/description/icon.png"
+              sequence="5"/>
+
+    <!-- Configuración -->
+    <menuitem id="menu_l10n_co_config"
+              name="Configuración"
+              parent="menu_l10n_co_accounting_root"
+              sequence="100"/>
+
+    <menuitem id="menu_l10n_co_config_inicial"
+              name="Asistente de Configuración"
+              parent="menu_l10n_co_config"
+              action="action_wizard_config_inicial"
+              sequence="1"/>
+
+    <menuitem id="menu_l10n_co_config_dian"
+              name="Configuración DIAN"
+              parent="menu_l10n_co_config"
+              action="action_dian_config"
+              sequence="2"/>
+
+    <!-- Plan Único de Cuentas -->
+    <menuitem id="menu_l10n_co_puc"
+              name="Plan Único de Cuentas (PUC)"
+              parent="menu_l10n_co_accounting_root"
+              sequence="10"/>
+
+    <menuitem id="menu_l10n_co_puc_classes"
+              name="Clases"
+              parent="menu_l10n_co_puc"
+              action="action_puc_class"
+              sequence="1"/>
+
+    <menuitem id="menu_l10n_co_puc_groups"
+              name="Grupos"
+              parent="menu_l10n_co_puc"
+              action="action_puc_group"
+              sequence="2"/>
+
+    <menuitem id="menu_l10n_co_puc_accounts"
+              name="Cuentas"
+              parent="menu_l10n_co_puc"
+              action="action_puc_account"
+              sequence="3"/>
+
+    <menuitem id="menu_l10n_co_puc_subaccounts"
+              name="Subcuentas"
+              parent="menu_l10n_co_puc"
+              action="action_puc_subaccount"
+              sequence="4"/>
+
+    <menuitem id="menu_l10n_co_puc_auxiliaries"
+              name="Auxiliares"
+              parent="menu_l10n_co_puc"
+              action="action_puc_auxiliary"
+              sequence="5"/>
+
+    <!-- Facturación Electrónica -->
+    <menuitem id="menu_l10n_co_electronic_invoice"
+              name="Facturación Electrónica"
+              parent="menu_l10n_co_accounting_root"
+              sequence="20"/>
+
+    <menuitem id="menu_l10n_co_electronic_invoice_list"
+              name="Facturas Electrónicas"
+              parent="menu_l10n_co_electronic_invoice"
+              action="action_electronic_invoice"
+              sequence="1"/>
+
+    <menuitem id="menu_l10n_co_electronic_invoice_events"
+              name="Eventos"
+              parent="menu_l10n_co_electronic_invoice"
+              action="action_electronic_invoice_event"
+              sequence="2"/>
+
+    <menuitem id="menu_l10n_co_dian_test"
+              name="Pruebas de Habilitación"
+              parent="menu_l10n_co_electronic_invoice"
+              action="action_wizard_dian_test"
+              sequence="3"/>
+
+    <!-- Retenciones -->
+    <menuitem id="menu_l10n_co_retentions"
+              name="Retenciones"
+              parent="menu_l10n_co_accounting_root"
+              sequence="30"/>
+
+    <menuitem id="menu_l10n_co_retention_types"
+              name="Tipos de Retención"
+              parent="menu_l10n_co_retentions"
+              action="action_retention_type"
+              sequence="1"/>
+
+    <menuitem id="menu_l10n_co_retention_concepts"
+              name="Conceptos de Retención"
+              parent="menu_l10n_co_retentions"
+              action="action_retention_concept"
+              sequence="2"/>
+
+    <!-- Reportes -->
+    <menuitem id="menu_l10n_co_reports"
+              name="Reportes"
+              parent="menu_l10n_co_accounting_root"
+              sequence="40"/>
+
+    <menuitem id="menu_l10n_co_financial_reports"
+              name="Reportes Financieros"
+              parent="menu_l10n_co_reports"
+              action="action_wizard_reporte_financiero"
+              sequence="1"/>
+
+    <menuitem id="menu_l10n_co_info_exogena"
+              name="Información Exógena"
+              parent="menu_l10n_co_reports"
+              action="action_wizard_info_exogena"
+              sequence="2"/>
+
+    <!-- Maestros -->
+    <menuitem id="menu_l10n_co_masters"
+              name="Maestros"
+              parent="menu_l10n_co_accounting_root"
+              sequence="50"/>
+
+    <menuitem id="menu_l10n_co_voucher_types"
+              name="Tipos de Comprobantes"
+              parent="menu_l10n_co_masters"
+              action="action_voucher_type"
+              sequence="1"/>
+
+    <menuitem id="menu_l10n_co_fiscal_responsibilities"
+              name="Responsabilidades Fiscales"
+              parent="menu_l10n_co_masters"
+              action="action_fiscal_responsibility"
+              sequence="2"/>
+
+    <menuitem id="menu_l10n_co_uvt_config"
+              name="Configuración UVT"
+              parent="menu_l10n_co_masters"
+              action="action_uvt_config"
+              sequence="3"/>
+
+</odoo>
